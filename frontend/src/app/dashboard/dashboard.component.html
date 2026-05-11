@@ -1,0 +1,65 @@
+<section class="dashboard">
+  <header class="section-header">
+    <div>
+      <p class="kicker">Realtime overview</p>
+      <h1>Execution Dashboard</h1>
+      <p class="subtitle">Live task progress, worker utilization, and queue health.</p>
+    </div>
+    <div class="utilization">
+      <span>Worker utilization</span>
+      <strong>{{ workerUtilization }}%</strong>
+      <div class="bar">
+        <div class="fill" [style.width.%]="workerUtilization"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="columns">
+    <div class="column">
+      <h3>Queued</h3>
+      <div class="card" *ngFor="let task of queued">
+        <div>
+          <strong>{{ task.type }}</strong>
+          <p>ID {{ task.id }} · Priority {{ task.priority }}</p>
+        </div>
+        <span class="tag">Queued</span>
+      </div>
+    </div>
+
+    <div class="column">
+      <h3>Running</h3>
+      <div class="card" *ngFor="let task of running">
+        <div>
+          <strong>{{ task.type }}</strong>
+          <p>ID {{ task.id }} · Priority {{ task.priority }}</p>
+          <div class="progress">
+            <div class="progress-fill" [style.width.%]="task.progress"></div>
+          </div>
+        </div>
+        <span class="tag active">{{ task.progress }}%</span>
+      </div>
+    </div>
+
+    <div class="column">
+      <h3>Completed</h3>
+      <div class="card" *ngFor="let task of completed">
+        <div>
+          <strong>{{ task.type }}</strong>
+          <p>ID {{ task.id }} · Completed</p>
+        </div>
+        <span class="tag success">Done</span>
+      </div>
+    </div>
+
+    <div class="column">
+      <h3>Dead Letter</h3>
+      <div class="card" *ngFor="let task of deadLetter">
+        <div>
+          <strong>{{ task.type }}</strong>
+          <p>ID {{ task.id }} · Needs review</p>
+        </div>
+        <span class="tag danger">Dead</span>
+      </div>
+    </div>
+  </div>
+</section>

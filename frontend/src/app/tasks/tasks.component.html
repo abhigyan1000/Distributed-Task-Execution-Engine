@@ -1,0 +1,56 @@
+<section class="tasks">
+  <header class="section-header">
+    <div>
+      <p class="kicker">Manage queue</p>
+      <h1>Task Control Center</h1>
+      <p class="subtitle">Submit, filter, cancel, and retry tasks in real time.</p>
+    </div>
+    <div class="api-key">
+      <label>API Key</label>
+      <input [(ngModel)]="apiKey" (change)="updateApiKey()" />
+    </div>
+  </header>
+
+  <div class="grid">
+    <form class="card" (ngSubmit)="submit()">
+      <h3>Submit a task</h3>
+      <label>Type</label>
+      <input [(ngModel)]="newTask.type" name="type" />
+      <label>Priority</label>
+      <input type="number" [(ngModel)]="newTask.priority" name="priority" min="1" max="5" />
+      <label>Payload (JSON)</label>
+      <textarea [(ngModel)]="newTask.payload" name="payload"></textarea>
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <button type="submit">Queue Task</button>
+    </form>
+
+    <div class="card list">
+      <div class="list-header">
+        <h3>Tasks</h3>
+        <input placeholder="Search ID/type..." [(ngModel)]="filterText" name="filterText" />
+        <select [(ngModel)]="filterStatus" name="filterStatus">
+          <option value="">All Statuses</option>
+          <option *ngFor="let status of taskStatuses" [value]="status">{{ status }}</option>
+        </select>
+        <select [(ngModel)]="filterPriority" name="filterPriority">
+          <option value="">All Priorities</option>
+          <option *ngFor="let priority of priorities" [value]="priority">Priority {{ priority }}</option>
+        </select>
+        <select [(ngModel)]="filterType" name="filterType">
+          <option value="">All Types</option>
+          <option *ngFor="let type of taskTypes" [value]="type">{{ type }}</option>
+        </select>
+      </div>
+      <div class="task-row" *ngFor="let task of filteredTasks()">
+        <div>
+          <strong>{{ task.type }}</strong>
+          <p>ID {{ task.id }} · {{ task.status }} · P{{ task.priority }}</p>
+        </div>
+        <div class="actions">
+          <button *ngIf="task.status === 'queued'" (click)="cancel(task)">Cancel</button>
+          <button *ngIf="task.status === 'dead_letter'" (click)="retry(task)">Retry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

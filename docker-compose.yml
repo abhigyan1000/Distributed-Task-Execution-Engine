@@ -1,0 +1,40 @@
+version: '3.9'
+
+services:
+  db:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: task_engine
+      MYSQL_USER: task_user
+      MYSQL_PASSWORD: task_pass
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "3306:3306"
+
+  backend:
+    build: ./backend
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: task_user
+      DB_PASSWORD: task_pass
+      DB_NAME: task_engine
+      WORKER_COUNT: 3
+      FAIRNESS_FACTOR: 0.1
+      MAX_RETRIES: 3
+      RATE_LIMIT_PER_MINUTE: 10
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:4200"
+    depends_on:
+      - backend

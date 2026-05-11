@@ -1,0 +1,63 @@
+<section class="analytics">
+<header class="section-header">
+  <div>
+    <p class="kicker">Performance</p>
+    <h1>Analytics</h1>
+    <p class="subtitle">Execution metrics aggregated from task history.</p>
+  </div>
+  <div class="api-key">
+    <label>API Key</label>
+    <input [(ngModel)]="apiKey" (change)="updateApiKey()" />
+  </div>
+</header>
+
+  <div class="grid" *ngIf="summary">
+    <div class="card">
+      <h3>Avg Execution Time</h3>
+      <div class="metric" *ngFor="let row of summary.avgByType">
+        <span>{{ row.type }}</span>
+        <strong>{{ row.avgExecutionSeconds | number:'1.0-0' }}s</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Failure Rates</h3>
+      <div class="metric" *ngFor="let row of summary.failureRates">
+        <span>{{ row.type }}</span>
+        <strong>{{ row.failures }}/{{ row.total }}</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Throughput (last 24h)</h3>
+      <div class="metric" *ngFor="let row of summary.throughput">
+        <span>{{ row.bucket }}</span>
+        <strong>{{ row.total }}</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Queue Wait Times</h3>
+      <div class="metric">
+        <span>Average Wait</span>
+        <strong>{{ getAverageWaitTime() }}s</strong>
+      </div>
+      <div class="metric">
+        <span>P95 Wait</span>
+        <strong>{{ getP95WaitTime() }}s</strong>
+      </div>
+      <div class="metric">
+        <span>Max Wait</span>
+        <strong>{{ getMaxWaitTime() }}s</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Wait Time Distribution</h3>
+      <div class="metric" *ngFor="let item of getWaitTimeDistribution()">
+        <span>{{ item.range }}</span>
+        <strong>{{ item.count }} tasks</strong>
+      </div>
+    </div>
+  </div>
+</section>
